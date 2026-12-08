@@ -1,0 +1,95 @@
+<circuit version="1.0.0-SR1" rev="1402" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" >
+
+<item itemtype="TextComponent" CircId="Text-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-560,-468" rotation="0" hflip="1" vflip="1" label="Text-1" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Margin="6 Pixels" Border="1 _Pixels" Opacity="1" Font="Helvetica [Cronyx]" Font_Size="10 _Pixels" Fixed_Width="false" Text="PHUONG AN 1 (KHUYEN DUNG SO 1): XE 2WD - BUCK TENSTAR 9.0V + TB6612FNG + 2x MOTOR 8-10V + NGUON PHU ESP32-S3&#xa;1. Bam nut Play (Power Circuit) goc tren de chay mo phong.&#xa;2. Num xoay BUCK_TENSTAR_9V dang chinh o 9.0V -> Ap vao 2 Motor ~8.57V (Motor mau XANH = An toan).&#xa;3. Thu xoay num BUCK_TENSTAR len >11V-16.4V -> Motor doi sang mau DO (Canh bao qua ap!).&#xa;4. Nhanh duoi la NGUON PHU 5V qua De 44 chan ha xuong 3.30V nuoi rieng ESP32-S3 + MPU6050 (cach ly nhieu 100%)." />
+
+<!-- Buck Converter TENSTAR ROBOT adjustable 0..16.4V, default 9.0V -->
+<item itemtype="Voltage Source" CircId="Voltage Source-1" mainComp="false" ShowProp="MaxValue" Show_id="true" Show_Val="true" Pos="-548,-172" rotation="0" hflip="1" vflip="1" label="BUCK_TENSTAR_9V" idLabPos="-44,-44" labelrot="0" valLabPos="-16,24" valLabRot="0" Running="true" Value_Volt="9 V" MaxValue="16.4 V" />
+
+<!-- Total Current Amperimeter & Buck Output Voltimeter -->
+<item itemtype="Amperimeter" CircId="Amperimeter-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-432,-172" rotation="0" hflip="1" vflip="1" label="I_TONG_BUCK" idLabPos="-30,-42" labelrot="0" valLabPos="-16,20" valLabRot="0" SwitchPins="false" />
+<item itemtype="Voltimeter" CircId="Voltimeter-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-352,-116" rotation="0" hflip="1" vflip="1" label="V_OUT_BUCK" idLabPos="-28,-42" labelrot="0" valLabPos="-16,20" valLabRot="0" SwitchPins="false" />
+<item itemtype="Ground" CircId="Ground-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-344,-68" rotation="0" hflip="1" vflip="1" label="Ground-1" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+
+<!-- ESP32-S3 (De 44 chan Jumper 3.3V) GPIO Control Inputs -->
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-1" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-468,-312" rotation="0" hflip="1" vflip="1" label="GPIO5_AIN1 (3.3V)" idLabPos="-110,-6" labelrot="0" valLabPos="-16,10" valLabRot="0" Out="true" Voltage="3.3 V" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-2" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-388,-304" rotation="0" hflip="1" vflip="1" label="GPIO6_AIN2" idLabPos="-95,-6" labelrot="0" valLabPos="-16,10" valLabRot="0" Out="false" Voltage="3.3 V" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-3" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-468,-296" rotation="0" hflip="1" vflip="1" label="GPIO15_BIN1 (3.3V)" idLabPos="-115,-6" labelrot="0" valLabPos="-16,10" valLabRot="0" Out="true" Voltage="3.3 V" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-4" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-388,-288" rotation="0" hflip="1" vflip="1" label="GPIO16_BIN2" idLabPos="-95,-6" labelrot="0" valLabPos="-16,10" valLabRot="0" Out="false" Voltage="3.3 V" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-5" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-468,-272" rotation="0" hflip="1" vflip="1" label="GPIO4_PWMA_STBY" idLabPos="-115,-6" labelrot="0" valLabPos="-16,10" valLabRot="0" Out="true" Voltage="3.3 V" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-6" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-388,-264" rotation="0" hflip="1" vflip="1" label="GPIO17_PWMB" idLabPos="-95,-6" labelrot="0" valLabPos="-16,10" valLabRot="0" Out="true" Voltage="3.3 V" />
+
+<!-- TB6612FNG Dual H-Bridge (modeled with L298P subcircuit + 0.55 ohm MOSFET R_DS(on)) -->
+<item itemtype="Subcircuit" CircId="L298P-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-300,-320" rotation="0" hflip="1" vflip="1" label="TB6612FNG_DUAL_H" idLabPos="-36,-22" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="true" />
+<item itemtype="Ground" CircId="Ground-2" mainComp="false" Show_id="false" Show_Val="false" Pos="-220,-220" rotation="0" hflip="1" vflip="1" label="Ground-2" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Ground" CircId="Ground-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-204,-220" rotation="0" hflip="1" vflip="1" label="Ground-3" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+
+<!-- Channel A (Left Wheel Motor 8-10V): R_mosfet=0.55 ohm + DcMotor 9V 11 ohm + V_MOTOR_L -->
+<item itemtype="Resistor" CircId="Resistor-1" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="-188,-312" rotation="0" hflip="1" vflip="1" label="R_MOSFET_A" idLabPos="-28,-26" labelrot="0" valLabPos="-16,8" valLabRot="0" Resistance="0.55 Ω" />
+<item itemtype="DcMotor" CircId="DcMotor-1" mainComp="false" Show_id="true" Show_Val="true" Pos="-60,-312" rotation="0" hflip="1" vflip="1" label="MOTOR_TRAI_9V" idLabPos="-38,-50" labelrot="0" valLabPos="-20,32" valLabRot="0" RPM_Nominal="150 _RPM" Volt_Nominal="9 V" Resistance="11 Ω" />
+<item itemtype="Voltimeter" CircId="Voltimeter-2" mainComp="false" Show_id="true" Show_Val="false" Pos="-60,-388" rotation="0" hflip="1" vflip="1" label="V_MOTOR_TRAI" idLabPos="-32,-42" labelrot="0" valLabPos="-16,20" valLabRot="0" SwitchPins="false" />
+
+<!-- Channel B (Right Wheel Motor 8-10V): R_mosfet=0.55 ohm + DcMotor 9V 11 ohm + V_MOTOR_R -->
+<item itemtype="Resistor" CircId="Resistor-2" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="-188,-216" rotation="0" hflip="1" vflip="1" label="R_MOSFET_B" idLabPos="-28,-26" labelrot="0" valLabPos="-16,8" valLabRot="0" Resistance="0.55 Ω" />
+<item itemtype="DcMotor" CircId="DcMotor-2" mainComp="false" Show_id="true" Show_Val="true" Pos="-60,-216" rotation="0" hflip="1" vflip="1" label="MOTOR_PHAI_9V" idLabPos="-38,-50" labelrot="0" valLabPos="-20,32" valLabRot="0" RPM_Nominal="150 _RPM" Volt_Nominal="9 V" Resistance="11 Ω" />
+<item itemtype="Voltimeter" CircId="Voltimeter-3" mainComp="false" Show_id="true" Show_Val="false" Pos="-60,-148" rotation="0" hflip="1" vflip="1" label="V_MOTOR_PHAI" idLabPos="-32,-42" labelrot="0" valLabPos="-16,20" valLabRot="0" SwitchPins="false" />
+
+<!-- Nodes (strictly 3 connections per Node) -->
+<item itemtype="Node" CircId="Node-1" mainComp="false" Pos="-360,-156" />
+<item itemtype="Node" CircId="Node-2" mainComp="false" Pos="-132,-312" />
+<item itemtype="Node" CircId="Node-3" mainComp="false" Pos="4,-312" />
+<item itemtype="Node" CircId="Node-4" mainComp="false" Pos="-132,-216" />
+<item itemtype="Node" CircId="Node-5" mainComp="false" Pos="4,-216" />
+
+<!-- Power Supply & Meter Connectors -->
+<item itemtype="Connector" uid="Connector-1" startpinid="Voltage Source-1-outPin" endpinid="Amperimeter-1-lPin" pointList="-520,-156,-440,-156" />
+<item itemtype="Connector" uid="Connector-2" startpinid="Amperimeter-1-rPin" endpinid="Node-1-0" pointList="-424,-156,-360,-156" />
+<item itemtype="Connector" uid="Connector-3" startpinid="Node-1-1" endpinid="Voltimeter-1-lPin" pointList="-360,-156,-360,-100" />
+<item itemtype="Connector" uid="Connector-4" startpinid="Voltimeter-1-rPin" endpinid="Ground-1-Gnd" pointList="-344,-100,-344,-84" />
+<item itemtype="Connector" uid="Connector-5" startpinid="Node-1-2" endpinid="L298P-1-Vs" pointList="-360,-156,-244,-156,-244,-272,-260,-272" />
+
+<!-- Logic Control Connectors to TB6612FNG (L298P-1 at -300,-320) -->
+<item itemtype="Connector" uid="Connector-6" startpinid="Fixed Voltage-1-outnod" endpinid="L298P-1-IN1" pointList="-452,-312,-308,-312" />
+<item itemtype="Connector" uid="Connector-7" startpinid="Fixed Voltage-2-outnod" endpinid="L298P-1-IN2" pointList="-372,-304,-308,-304" />
+<item itemtype="Connector" uid="Connector-8" startpinid="Fixed Voltage-3-outnod" endpinid="L298P-1-IN3" pointList="-452,-296,-308,-296" />
+<item itemtype="Connector" uid="Connector-9" startpinid="Fixed Voltage-4-outnod" endpinid="L298P-1-IN4" pointList="-372,-288,-308,-288" />
+<item itemtype="Connector" uid="Connector-10" startpinid="Fixed Voltage-5-outnod" endpinid="L298P-1-EnA" pointList="-452,-272,-308,-272" />
+<item itemtype="Connector" uid="Connector-11" startpinid="Fixed Voltage-6-outnod" endpinid="L298P-1-EnB" pointList="-372,-264,-308,-264" />
+<item itemtype="Connector" uid="Connector-12" startpinid="L298P-1-SenA" endpinid="Ground-2-Gnd" pointList="-260,-264,-220,-264,-220,-236" />
+<item itemtype="Connector" uid="Connector-13" startpinid="L298P-1-SenB" endpinid="Ground-3-Gnd" pointList="-260,-256,-204,-256,-204,-236" />
+
+<!-- Channel A Motor & Voltimeter Connectors -->
+<item itemtype="Connector" uid="Connector-14" startpinid="L298P-1-OUT1" endpinid="Resistor-1-lPin" pointList="-260,-312,-204,-312" />
+<item itemtype="Connector" uid="Connector-15" startpinid="Resistor-1-rPin" endpinid="Node-2-0" pointList="-172,-312,-132,-312" />
+<item itemtype="Connector" uid="Connector-16" startpinid="Node-2-1" endpinid="DcMotor-1-lPin" pointList="-132,-312,-100,-312" />
+<item itemtype="Connector" uid="Connector-17" startpinid="Node-2-2" endpinid="Voltimeter-2-lPin" pointList="-132,-312,-132,-372,-68,-372" />
+<item itemtype="Connector" uid="Connector-18" startpinid="DcMotor-1-rPin" endpinid="Node-3-0" pointList="-20,-312,4,-312" />
+<item itemtype="Connector" uid="Connector-19" startpinid="Node-3-1" endpinid="Voltimeter-2-rPin" pointList="4,-312,4,-372,-52,-372" />
+<item itemtype="Connector" uid="Connector-20" startpinid="Node-3-2" endpinid="L298P-1-OUT2" pointList="4,-312,4,-260,-244,-260,-244,-304,-260,-304" />
+
+<!-- Channel B Motor & Voltimeter Connectors -->
+<item itemtype="Connector" uid="Connector-21" startpinid="L298P-1-OUT3" endpinid="Resistor-2-lPin" pointList="-260,-296,-232,-296,-232,-216,-204,-216" />
+<item itemtype="Connector" uid="Connector-22" startpinid="Resistor-2-rPin" endpinid="Node-4-0" pointList="-172,-216,-132,-216" />
+<item itemtype="Connector" uid="Connector-23" startpinid="Node-4-1" endpinid="DcMotor-2-lPin" pointList="-132,-216,-100,-216" />
+<item itemtype="Connector" uid="Connector-24" startpinid="Node-4-2" endpinid="Voltimeter-3-lPin" pointList="-132,-216,-132,-132,-68,-132" />
+<item itemtype="Connector" uid="Connector-25" startpinid="DcMotor-2-rPin" endpinid="Node-5-0" pointList="-20,-216,4,-216" />
+<item itemtype="Connector" uid="Connector-26" startpinid="Node-5-1" endpinid="Voltimeter-3-rPin" pointList="4,-216,4,-132,-52,-132" />
+<item itemtype="Connector" uid="Connector-27" startpinid="Node-5-2" endpinid="L298P-1-OUT4" pointList="4,-216,4,-288,-260,-288" />
+
+<!-- Isolated Logic Power Rail: NGUON_PHU_5V -> LDO_DE44_3V3 (3.3V) -> ESP32-S3 + MPU6050 -->
+<item itemtype="Voltage Source" CircId="Voltage Source-2" mainComp="false" ShowProp="MaxValue" Show_id="true" Show_Val="true" Pos="-548,-20" rotation="0" hflip="1" vflip="1" label="NGUON_PHU_5V" idLabPos="-40,-44" labelrot="0" valLabPos="-16,24" valLabRot="0" Running="true" Value_Volt="5 V" MaxValue="12 V" />
+<item itemtype="VoltReg" CircId="VoltReg-1" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="true" Pos="-436,-4" rotation="0" hflip="1" vflip="1" label="LDO_DE44_3V3" idLabPos="-32,-26" labelrot="0" valLabPos="-12,-14" valLabRot="0" Voltage="3.3 V" />
+<item itemtype="Ground" CircId="Ground-4" mainComp="false" Show_id="false" Show_Val="false" Pos="-436,44" rotation="0" hflip="1" vflip="1" label="Ground-4" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Node" CircId="Node-6" mainComp="false" Pos="-360,-4" />
+<item itemtype="Resistor" CircId="Resistor-3" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="-284,-4" rotation="0" hflip="1" vflip="1" label="TAI_ESP32S3_MPU6050" idLabPos="-44,-26" labelrot="0" valLabPos="-16,8" valLabRot="0" Resistance="27.5 Ω" />
+<item itemtype="Ground" CircId="Ground-5" mainComp="false" Show_id="false" Show_Val="false" Pos="-244,28" rotation="0" hflip="1" vflip="1" label="Ground-5" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Voltimeter" CircId="Voltimeter-4" mainComp="false" Show_id="true" Show_Val="false" Pos="-352,52" rotation="0" hflip="1" vflip="1" label="V_ESP32_3V3" idLabPos="-28,-42" labelrot="0" valLabPos="-16,20" valLabRot="0" SwitchPins="false" />
+<item itemtype="Ground" CircId="Ground-6" mainComp="false" Show_id="false" Show_Val="false" Pos="-344,100" rotation="0" hflip="1" vflip="1" label="Ground-6" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Connector" uid="Connector-28" startpinid="Voltage Source-2-outPin" endpinid="VoltReg-1-input" pointList="-520,-4,-452,-4" />
+<item itemtype="Connector" uid="Connector-29" startpinid="VoltReg-1-ref" endpinid="Ground-4-Gnd" pointList="-436,12,-436,28" />
+<item itemtype="Connector" uid="Connector-30" startpinid="VoltReg-1-output" endpinid="Node-6-0" pointList="-420,-4,-360,-4" />
+<item itemtype="Connector" uid="Connector-31" startpinid="Node-6-1" endpinid="Resistor-3-lPin" pointList="-360,-4,-300,-4" />
+<item itemtype="Connector" uid="Connector-32" startpinid="Resistor-3-rPin" endpinid="Ground-5-Gnd" pointList="-268,-4,-244,-4,-244,12" />
+<item itemtype="Connector" uid="Connector-33" startpinid="Node-6-2" endpinid="Voltimeter-4-lPin" pointList="-360,-4,-360,68" />
+<item itemtype="Connector" uid="Connector-34" startpinid="Voltimeter-4-rPin" endpinid="Ground-6-Gnd" pointList="-344,68,-344,84" />
+
+</circuit>

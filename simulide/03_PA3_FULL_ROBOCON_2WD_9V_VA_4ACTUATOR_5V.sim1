@@ -1,0 +1,134 @@
+<circuit version="1.0.0-SR1" rev="1402" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="1" >
+
+<item itemtype="TextComponent" CircId="Text-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-580,-496" rotation="0" hflip="1" vflip="1" label="Text-1" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Margin="6 Pixels" Border="1 _Pixels" Opacity="1" Font="Helvetica [Cronyx]" Font_Size="10 _Pixels" Fixed_Width="false" Text="PHUONG AN 3 (TO HOP FULL ROBOCON): 1x TB6612FNG (2x MOTOR LAI 8-10V) + 2x L298N (4x MOTOR CO CAU 5V)&#xa;1. NHANH TREN (Di chuyen 2WD): BUCK_TENSTAR_9V (9.0V) -> TB6612FNG (MOSFET 0.55 ohm) -> 2x Motor Lai 9V (~8.57V, Mau XANH).&#xa;2. NHANH GIUA &amp; DUOI (Co cau chap hanh 5V): NGUON_PHU_7V5 (hoac Buck 9V khoa PWM 75%) -> 2x L298N (sut ap BJT ~2.2V) -> 4x Motor 5V (~5.28V, Mau XANH).&#xa;3. Bam Play (Power Circuit) va bat/tat cac nut GPIO (3.3V) ben trai de dieu khien doc lap 2 banh lai 9V va 4 dong co co cau 5V." />
+
+<!-- ================= NHANH 1: BUCK TENSTAR 9.0V + TB6612FNG + 2x MOTOR LAI 8-10V ================= -->
+<item itemtype="Voltage Source" CircId="Voltage Source-1" mainComp="false" ShowProp="MaxValue" Show_id="true" Show_Val="true" Pos="-564,-388" rotation="0" hflip="1" vflip="1" label="BUCK_TENSTAR_9V" idLabPos="-44,-44" labelrot="0" valLabPos="-16,24" valLabRot="0" Running="true" Value_Volt="9 V" MaxValue="16.4 V" />
+<item itemtype="Amperimeter" CircId="Amperimeter-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-468,-388" rotation="0" hflip="1" vflip="1" label="I_DRIVE_9V" idLabPos="-28,-42" labelrot="0" valLabPos="-16,20" valLabRot="0" SwitchPins="false" />
+<item itemtype="Voltimeter" CircId="Voltimeter-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-412,-324" rotation="0" hflip="1" vflip="1" label="V_BUCK_9V" idLabPos="-28,-42" labelrot="0" valLabPos="-16,20" valLabRot="0" SwitchPins="false" />
+<item itemtype="Ground" CircId="Ground-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-404,-276" rotation="0" hflip="1" vflip="1" label="Ground-1" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Tunnel" CircId="Tunnel-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-380,-372" rotation="180" hflip="-1" vflip="1" label="Tunnel-1" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="VM_9V_TB6612" Rotated="true" />
+<item itemtype="Node" CircId="Node-1" mainComp="false" Pos="-420,-372" />
+<item itemtype="Connector" uid="Connector-1" startpinid="Voltage Source-1-outPin" endpinid="Amperimeter-1-lPin" pointList="-536,-372,-476,-372" />
+<item itemtype="Connector" uid="Connector-2" startpinid="Amperimeter-1-rPin" endpinid="Node-1-0" pointList="-460,-372,-420,-372" />
+<item itemtype="Connector" uid="Connector-3" startpinid="Node-1-1" endpinid="Voltimeter-1-lPin" pointList="-420,-372,-420,-308" />
+<item itemtype="Connector" uid="Connector-4" startpinid="Voltimeter-1-rPin" endpinid="Ground-1-Gnd" pointList="-404,-308,-404,-292" />
+<item itemtype="Connector" uid="Connector-5" startpinid="Node-1-2" endpinid="Tunnel-1-pin" pointList="-420,-372,-380,-372" />
+
+<!-- TB6612FNG Drive Base at Pos=-300,-372 -->
+<item itemtype="Subcircuit" CircId="L298P-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-300,-372" rotation="0" hflip="1" vflip="1" label="TB6612FNG_2WD_LAI" idLabPos="-36,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="true" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-1" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-348,-364" rotation="0" hflip="1" vflip="1" label="GPIO5_AIN1" idLabPos="-78,-6" labelrot="0" valLabPos="0,0" valLabRot="0" Out="true" Voltage="3.3 V" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-2" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-348,-348" rotation="0" hflip="1" vflip="1" label="GPIO15_BIN1" idLabPos="-82,-6" labelrot="0" valLabPos="0,0" valLabRot="0" Out="true" Voltage="3.3 V" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-3" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-348,-324" rotation="0" hflip="1" vflip="1" label="GPIO4_PWMA" idLabPos="-82,-6" labelrot="0" valLabPos="0,0" valLabRot="0" Out="true" Voltage="3.3 V" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-4" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-348,-308" rotation="0" hflip="1" vflip="1" label="GPIO17_PWMB" idLabPos="-85,-6" labelrot="0" valLabPos="0,0" valLabRot="0" Out="true" Voltage="3.3 V" />
+<item itemtype="Ground" CircId="Ground-10" mainComp="false" Show_id="false" Show_Val="false" Pos="-332,-284" rotation="0" hflip="1" vflip="1" label="Ground-10" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Ground" CircId="Ground-11" mainComp="false" Show_id="false" Show_Val="false" Pos="-316,-284" rotation="0" hflip="1" vflip="1" label="Ground-11" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Tunnel" CircId="Tunnel-2" mainComp="false" Show_id="false" Show_Val="false" Pos="-244,-324" rotation="180" hflip="-1" vflip="1" label="Tunnel-2" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="VM_9V_TB6612" Rotated="true" />
+<item itemtype="Ground" CircId="Ground-2" mainComp="false" Show_id="false" Show_Val="false" Pos="-236,-284" rotation="0" hflip="1" vflip="1" label="Ground-2" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Ground" CircId="Ground-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-220,-284" rotation="0" hflip="1" vflip="1" label="Ground-3" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Resistor" CircId="Resistor-1" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="-212,-364" rotation="0" hflip="1" vflip="1" label="R_MOS_A" idLabPos="-24,-24" labelrot="0" valLabPos="-16,8" valLabRot="0" Resistance="0.55 Ω" />
+<item itemtype="DcMotor" CircId="DcMotor-1" mainComp="false" Show_id="true" Show_Val="true" Pos="-124,-364" rotation="0" hflip="1" vflip="1" label="MOTOR_LAI_TRAI_9V" idLabPos="-48,-48" labelrot="0" valLabPos="-18,30" valLabRot="0" RPM_Nominal="150 _RPM" Volt_Nominal="9 V" Resistance="11 Ω" />
+<item itemtype="Resistor" CircId="Resistor-2" mainComp="false" ShowProp="Resistance" Show_id="true" Show_Val="true" Pos="-212,-292" rotation="0" hflip="1" vflip="1" label="R_MOS_B" idLabPos="-24,-24" labelrot="0" valLabPos="-16,8" valLabRot="0" Resistance="0.55 Ω" />
+<item itemtype="DcMotor" CircId="DcMotor-2" mainComp="false" Show_id="true" Show_Val="true" Pos="-124,-292" rotation="0" hflip="1" vflip="1" label="MOTOR_LAI_PHAI_9V" idLabPos="-48,-48" labelrot="0" valLabPos="-18,30" valLabRot="0" RPM_Nominal="150 _RPM" Volt_Nominal="9 V" Resistance="11 Ω" />
+<item itemtype="Connector" uid="Connector-6" startpinid="Fixed Voltage-1-outnod" endpinid="L298P-1-IN1" pointList="-332,-364,-308,-364" />
+<item itemtype="Connector" uid="Connector-7" startpinid="L298P-1-IN2" endpinid="Ground-10-Gnd" pointList="-308,-356,-332,-356,-332,-300" />
+<item itemtype="Connector" uid="Connector-8" startpinid="Fixed Voltage-2-outnod" endpinid="L298P-1-IN3" pointList="-332,-348,-308,-348" />
+<item itemtype="Connector" uid="Connector-9" startpinid="L298P-1-IN4" endpinid="Ground-11-Gnd" pointList="-308,-340,-316,-340,-316,-300" />
+<item itemtype="Connector" uid="Connector-10" startpinid="Fixed Voltage-3-outnod" endpinid="L298P-1-EnA" pointList="-332,-324,-308,-324" />
+<item itemtype="Connector" uid="Connector-11" startpinid="Fixed Voltage-4-outnod" endpinid="L298P-1-EnB" pointList="-332,-308,-316,-308,-316,-316,-308,-316" />
+<item itemtype="Connector" uid="Connector-12" startpinid="L298P-1-Vs" endpinid="Tunnel-2-pin" pointList="-260,-324,-244,-324" />
+<item itemtype="Connector" uid="Connector-13" startpinid="L298P-1-SenA" endpinid="Ground-2-Gnd" pointList="-260,-316,-236,-316,-236,-300" />
+<item itemtype="Connector" uid="Connector-14" startpinid="L298P-1-SenB" endpinid="Ground-3-Gnd" pointList="-260,-308,-220,-308,-220,-300" />
+<item itemtype="Connector" uid="Connector-15" startpinid="L298P-1-OUT1" endpinid="Resistor-1-lPin" pointList="-260,-364,-228,-364" />
+<item itemtype="Connector" uid="Connector-16" startpinid="Resistor-1-rPin" endpinid="DcMotor-1-lPin" pointList="-196,-364,-164,-364" />
+<item itemtype="Connector" uid="Connector-17" startpinid="DcMotor-1-rPin" endpinid="L298P-1-OUT2" pointList="-84,-364,-60,-364,-60,-332,-244,-332,-244,-356,-260,-356" />
+<item itemtype="Connector" uid="Connector-18" startpinid="L298P-1-OUT3" endpinid="Resistor-2-lPin" pointList="-260,-348,-244,-348,-244,-292,-228,-292" />
+<item itemtype="Connector" uid="Connector-19" startpinid="Resistor-2-rPin" endpinid="DcMotor-2-lPin" pointList="-196,-292,-164,-292" />
+<item itemtype="Connector" uid="Connector-20" startpinid="DcMotor-2-rPin" endpinid="L298P-1-OUT4" pointList="-84,-292,-60,-292,-60,-340,-260,-340" />
+
+<!-- ================= NHANH 2: NGUON PHU 7.5V (HOAC PWM 75%) + 2x L298N + 4x MOTOR CO CAU 5V ================= -->
+<item itemtype="Voltage Source" CircId="Voltage Source-2" mainComp="false" ShowProp="MaxValue" Show_id="true" Show_Val="true" Pos="-564,-180" rotation="0" hflip="1" vflip="1" label="NGUON_L298N_7V5" idLabPos="-44,-44" labelrot="0" valLabPos="-16,24" valLabRot="0" Running="true" Value_Volt="7.5 V" MaxValue="16.4 V" />
+<item itemtype="Amperimeter" CircId="Amperimeter-2" mainComp="false" Show_id="true" Show_Val="false" Pos="-468,-180" rotation="0" hflip="1" vflip="1" label="I_4MOTOR_5V" idLabPos="-28,-42" labelrot="0" valLabPos="-16,20" valLabRot="0" SwitchPins="false" />
+<item itemtype="Diode" CircId="Diode-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-412,-164" rotation="0" hflip="1" vflip="1" label="BJT_DROP1" idLabPos="-24,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Model="Diode Default" Threshold="0.73 V" MaxCurrent="4 A" Resistance="0.05 Ω" BrkDownV="0 V" SatCurrent="1328.05 nA" EmCoef="2" />
+<item itemtype="Diode" CircId="Diode-2" mainComp="false" Show_id="false" Show_Val="false" Pos="-372,-164" rotation="0" hflip="1" vflip="1" label="BJT_DROP2" idLabPos="-24,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Model="Diode Default" Threshold="0.73 V" MaxCurrent="4 A" Resistance="0.05 Ω" BrkDownV="0 V" SatCurrent="1328.05 nA" EmCoef="2" />
+<item itemtype="Diode" CircId="Diode-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-332,-164" rotation="0" hflip="1" vflip="1" label="BJT_DROP3" idLabPos="-24,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Model="Diode Default" Threshold="0.73 V" MaxCurrent="4 A" Resistance="0.05 Ω" BrkDownV="0 V" SatCurrent="1328.05 nA" EmCoef="2" />
+<item itemtype="Tunnel" CircId="Tunnel-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-292,-164" rotation="180" hflip="-1" vflip="1" label="Tunnel-3" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="VS_L298N_5V" Rotated="true" />
+<item itemtype="Connector" uid="Connector-21" startpinid="Voltage Source-2-outPin" endpinid="Amperimeter-2-lPin" pointList="-536,-164,-476,-164" />
+<item itemtype="Connector" uid="Connector-22" startpinid="Amperimeter-2-rPin" endpinid="Diode-1-lPin" pointList="-460,-164,-428,-164" />
+<item itemtype="Connector" uid="Connector-23" startpinid="Diode-1-rPin" endpinid="Diode-2-lPin" pointList="-396,-164,-388,-164" />
+<item itemtype="Connector" uid="Connector-24" startpinid="Diode-2-rPin" endpinid="Diode-3-lPin" pointList="-356,-164,-348,-164" />
+<item itemtype="Connector" uid="Connector-25" startpinid="Diode-3-rPin" endpinid="Tunnel-3-pin" pointList="-316,-164,-292,-164" />
+
+<!-- GPIO Controls for 2x L298N Actuators -->
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-5" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-540,-84" rotation="0" hflip="1" vflip="1" label="GPIO11_CO_CAU_1_2" idLabPos="-120,-6" labelrot="0" valLabPos="0,0" valLabRot="0" Out="true" Voltage="3.3 V" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-6" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-540,-52" rotation="0" hflip="1" vflip="1" label="GPIO12_DAO_CHIEU_1_2" idLabPos="-135,-6" labelrot="0" valLabPos="0,0" valLabRot="0" Out="false" Voltage="3.3 V" />
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-7" mainComp="false" ShowProp="Voltage" Show_id="true" Show_Val="false" Pos="-540,-20" rotation="0" hflip="1" vflip="1" label="GPIO10_PWM_L298N_1" idLabPos="-125,-6" labelrot="0" valLabPos="0,0" valLabRot="0" Out="true" Voltage="3.3 V" />
+<item itemtype="Tunnel" CircId="Tunnel-4" mainComp="false" Show_id="false" Show_Val="false" Pos="-492,-84" rotation="180" hflip="-1" vflip="1" label="T4" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_IN1" Rotated="true" />
+<item itemtype="Tunnel" CircId="Tunnel-5" mainComp="false" Show_id="false" Show_Val="false" Pos="-492,-52" rotation="180" hflip="-1" vflip="1" label="T5" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_IN2" Rotated="true" />
+<item itemtype="Tunnel" CircId="Tunnel-6" mainComp="false" Show_id="false" Show_Val="false" Pos="-492,-20" rotation="180" hflip="-1" vflip="1" label="T6" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_EN" Rotated="true" />
+<item itemtype="Connector" uid="Connector-26" startpinid="Fixed Voltage-5-outnod" endpinid="Tunnel-4-pin" pointList="-524,-84,-492,-84" />
+<item itemtype="Connector" uid="Connector-27" startpinid="Fixed Voltage-6-outnod" endpinid="Tunnel-5-pin" pointList="-524,-52,-492,-52" />
+<item itemtype="Connector" uid="Connector-28" startpinid="Fixed Voltage-7-outnod" endpinid="Tunnel-6-pin" pointList="-524,-20,-492,-20" />
+
+<!-- L298N #1 (2x Motor Co Cau 5V: Tay Gap & Cuon Bong) at Pos=-300,-124 -->
+<item itemtype="Subcircuit" CircId="L298P-2" mainComp="false" Show_id="true" Show_Val="false" Pos="-300,-124" rotation="0" hflip="1" vflip="1" label="L298N_1_CO_CAU_5V" idLabPos="-36,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="true" />
+<item itemtype="Tunnel" CircId="Tunnel-10" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,-116" rotation="0" hflip="1" vflip="1" label="T10" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_IN1" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-11" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,-108" rotation="0" hflip="1" vflip="1" label="T11" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_IN2" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-12" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,-100" rotation="0" hflip="1" vflip="1" label="T12" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_IN1" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-13" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,-92" rotation="0" hflip="1" vflip="1" label="T13" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_IN2" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-14" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,-76" rotation="0" hflip="1" vflip="1" label="T14" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_EN" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-15" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,-68" rotation="0" hflip="1" vflip="1" label="T15" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_EN" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-16" mainComp="false" Show_id="false" Show_Val="false" Pos="-244,-76" rotation="180" hflip="-1" vflip="1" label="T16" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="VS_L298N_5V" Rotated="true" />
+<item itemtype="Ground" CircId="Ground-4" mainComp="false" Show_id="false" Show_Val="false" Pos="-236,-36" rotation="0" hflip="1" vflip="1" label="Ground-4" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Ground" CircId="Ground-5" mainComp="false" Show_id="false" Show_Val="false" Pos="-220,-36" rotation="0" hflip="1" vflip="1" label="Ground-5" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="DcMotor" CircId="DcMotor-3" mainComp="false" Show_id="true" Show_Val="true" Pos="-124,-124" rotation="0" hflip="1" vflip="1" label="MOTOR_TAY_GAP_5V" idLabPos="-48,-48" labelrot="0" valLabPos="-18,30" valLabRot="0" RPM_Nominal="120 _RPM" Volt_Nominal="5 V" Resistance="10 Ω" />
+<item itemtype="DcMotor" CircId="DcMotor-4" mainComp="false" Show_id="true" Show_Val="true" Pos="-124,-44" rotation="0" hflip="1" vflip="1" label="MOTOR_CUON_BONG_5V" idLabPos="-52,-48" labelrot="0" valLabPos="-18,30" valLabRot="0" RPM_Nominal="120 _RPM" Volt_Nominal="5 V" Resistance="10 Ω" />
+<item itemtype="Voltimeter" CircId="Voltimeter-2" mainComp="false" Show_id="true" Show_Val="false" Pos="-124,-196" rotation="0" hflip="1" vflip="1" label="V_MOTOR_5V" idLabPos="-32,-42" labelrot="0" valLabPos="-16,20" valLabRot="0" SwitchPins="false" />
+<item itemtype="Node" CircId="Node-2" mainComp="false" Pos="-188,-124" />
+<item itemtype="Node" CircId="Node-3" mainComp="false" Pos="-60,-124" />
+<item itemtype="Connector" uid="Connector-30" startpinid="Tunnel-10-pin" endpinid="L298P-2-IN1" pointList="-324,-116,-308,-116" />
+<item itemtype="Connector" uid="Connector-31" startpinid="Tunnel-11-pin" endpinid="L298P-2-IN2" pointList="-324,-108,-308,-108" />
+<item itemtype="Connector" uid="Connector-32" startpinid="Tunnel-12-pin" endpinid="L298P-2-IN3" pointList="-324,-100,-308,-100" />
+<item itemtype="Connector" uid="Connector-33" startpinid="Tunnel-13-pin" endpinid="L298P-2-IN4" pointList="-324,-92,-308,-92" />
+<item itemtype="Connector" uid="Connector-34" startpinid="Tunnel-14-pin" endpinid="L298P-2-EnA" pointList="-324,-76,-308,-76" />
+<item itemtype="Connector" uid="Connector-35" startpinid="Tunnel-15-pin" endpinid="L298P-2-EnB" pointList="-324,-68,-308,-68" />
+<item itemtype="Connector" uid="Connector-36" startpinid="L298P-2-Vs" endpinid="Tunnel-16-pin" pointList="-260,-76,-244,-76" />
+<item itemtype="Connector" uid="Connector-37" startpinid="L298P-2-SenA" endpinid="Ground-4-Gnd" pointList="-260,-68,-236,-68,-236,-52" />
+<item itemtype="Connector" uid="Connector-38" startpinid="L298P-2-SenB" endpinid="Ground-5-Gnd" pointList="-260,-60,-220,-60,-220,-52" />
+<item itemtype="Connector" uid="Connector-39" startpinid="L298P-2-OUT1" endpinid="Node-2-0" pointList="-260,-116,-188,-116,-188,-124" />
+<item itemtype="Connector" uid="Connector-40" startpinid="Node-2-1" endpinid="DcMotor-3-lPin" pointList="-188,-124,-164,-124" />
+<item itemtype="Connector" uid="Connector-41" startpinid="Node-2-2" endpinid="Voltimeter-2-lPin" pointList="-188,-124,-188,-180,-132,-180" />
+<item itemtype="Connector" uid="Connector-42" startpinid="DcMotor-3-rPin" endpinid="Node-3-0" pointList="-84,-124,-60,-124" />
+<item itemtype="Connector" uid="Connector-43" startpinid="Node-3-1" endpinid="Voltimeter-2-rPin" pointList="-60,-124,-60,-180,-116,-180" />
+<item itemtype="Connector" uid="Connector-44" startpinid="Node-3-2" endpinid="L298P-2-OUT2" pointList="-60,-124,-60,-84,-244,-84,-244,-108,-260,-108" />
+<item itemtype="Connector" uid="Connector-45" startpinid="L298P-2-OUT3" endpinid="DcMotor-4-lPin" pointList="-260,-100,-204,-100,-204,-44,-164,-44" />
+<item itemtype="Connector" uid="Connector-46" startpinid="DcMotor-4-rPin" endpinid="L298P-2-OUT4" pointList="-84,-44,-60,-44,-60,-92,-260,-92" />
+
+<!-- L298N #2 (2x Motor Co Cau 5V: Bang Tai & Nang Ha) at Pos=-300,36 -->
+<item itemtype="Subcircuit" CircId="L298P-3" mainComp="false" Show_id="true" Show_Val="false" Pos="-300,36" rotation="0" hflip="1" vflip="1" label="L298N_2_CO_CAU_5V" idLabPos="-36,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="true" />
+<item itemtype="Tunnel" CircId="Tunnel-20" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,44" rotation="0" hflip="1" vflip="1" label="T20" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_IN1" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-21" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,52" rotation="0" hflip="1" vflip="1" label="T21" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_IN2" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-22" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,60" rotation="0" hflip="1" vflip="1" label="T22" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_IN1" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-23" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,68" rotation="0" hflip="1" vflip="1" label="T23" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_IN2" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-24" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,84" rotation="0" hflip="1" vflip="1" label="T24" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_EN" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-25" mainComp="false" Show_id="false" Show_Val="false" Pos="-324,92" rotation="0" hflip="1" vflip="1" label="T25" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="ACT1_EN" Rotated="false" />
+<item itemtype="Tunnel" CircId="Tunnel-26" mainComp="false" Show_id="false" Show_Val="false" Pos="-244,84" rotation="180" hflip="-1" vflip="1" label="T26" idLabPos="-16,-24" labelrot="0" valLabPos="0,0" valLabRot="0" Name="VS_L298N_5V" Rotated="true" />
+<item itemtype="Ground" CircId="Ground-6" mainComp="false" Show_id="false" Show_Val="false" Pos="-236,124" rotation="0" hflip="1" vflip="1" label="Ground-6" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="Ground" CircId="Ground-7" mainComp="false" Show_id="false" Show_Val="false" Pos="-220,124" rotation="0" hflip="1" vflip="1" label="Ground-7" idLabPos="-16,8" labelrot="0" valLabPos="0,0" valLabRot="0" />
+<item itemtype="DcMotor" CircId="DcMotor-5" mainComp="false" Show_id="true" Show_Val="true" Pos="-124,36" rotation="0" hflip="1" vflip="1" label="MOTOR_BANG_TAI_5V" idLabPos="-48,-48" labelrot="0" valLabPos="-18,30" valLabRot="0" RPM_Nominal="120 _RPM" Volt_Nominal="5 V" Resistance="10 Ω" />
+<item itemtype="DcMotor" CircId="DcMotor-6" mainComp="false" Show_id="true" Show_Val="true" Pos="-124,116" rotation="0" hflip="1" vflip="1" label="MOTOR_NANG_HA_5V" idLabPos="-48,-48" labelrot="0" valLabPos="-18,30" valLabRot="0" RPM_Nominal="120 _RPM" Volt_Nominal="5 V" Resistance="10 Ω" />
+<item itemtype="Connector" uid="Connector-50" startpinid="Tunnel-20-pin" endpinid="L298P-3-IN1" pointList="-324,44,-308,44" />
+<item itemtype="Connector" uid="Connector-51" startpinid="Tunnel-21-pin" endpinid="L298P-3-IN2" pointList="-324,52,-308,52" />
+<item itemtype="Connector" uid="Connector-52" startpinid="Tunnel-22-pin" endpinid="L298P-3-IN3" pointList="-324,60,-308,60" />
+<item itemtype="Connector" uid="Connector-53" startpinid="Tunnel-23-pin" endpinid="L298P-3-IN4" pointList="-324,68,-308,68" />
+<item itemtype="Connector" uid="Connector-54" startpinid="Tunnel-24-pin" endpinid="L298P-3-EnA" pointList="-324,84,-308,84" />
+<item itemtype="Connector" uid="Connector-55" startpinid="Tunnel-25-pin" endpinid="L298P-3-EnB" pointList="-324,92,-308,92" />
+<item itemtype="Connector" uid="Connector-56" startpinid="L298P-3-Vs" endpinid="Tunnel-26-pin" pointList="-260,84,-244,84" />
+<item itemtype="Connector" uid="Connector-57" startpinid="L298P-3-SenA" endpinid="Ground-6-Gnd" pointList="-260,92,-236,92,-236,108" />
+<item itemtype="Connector" uid="Connector-58" startpinid="L298P-3-SenB" endpinid="Ground-7-Gnd" pointList="-260,100,-220,100,-220,108" />
+<item itemtype="Connector" uid="Connector-59" startpinid="L298P-3-OUT1" endpinid="DcMotor-5-lPin" pointList="-260,44,-188,44,-188,36,-164,36" />
+<item itemtype="Connector" uid="Connector-60" startpinid="DcMotor-5-rPin" endpinid="L298P-3-OUT2" pointList="-84,36,-60,36,-60,76,-244,76,-244,52,-260,52" />
+<item itemtype="Connector" uid="Connector-61" startpinid="L298P-3-OUT3" endpinid="DcMotor-6-lPin" pointList="-260,60,-204,60,-204,116,-164,116" />
+<item itemtype="Connector" uid="Connector-62" startpinid="DcMotor-6-rPin" endpinid="L298P-3-OUT4" pointList="-84,116,-60,116,-60,68,-260,68" />
+
+</circuit>
